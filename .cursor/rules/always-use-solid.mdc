@@ -1,0 +1,15 @@
+---
+description: Always apply the solid skill for code quality (SOLID, TDD, clean code)
+alwaysApply: true
+---
+
+# Always Use Solid Skill
+
+**Apply the `solid` skill** whenever you are:
+
+- Writing, refactoring, or debugging code
+- Planning or designing architecture
+- Reviewing code or making design decisions
+- Adding or modifying tests
+
+Read and follow [.cursor/skills/solid/SKILL.md](.cursor/skills/solid/SKILL.md) for those tasks. Use its checklists, SOLID/TDD/clean-code guidance, and reference docs. Treat it as default practice for this project.

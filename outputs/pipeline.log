@@ -1,0 +1,673 @@
+2026-01-28 21:09:44 | INFO     | __main__ | Initializing forecasting service...
+2026-01-28 21:09:44 | INFO     | src.infrastructure.llm.deepseek_client | Initialized DeepSeek client: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:09:44 | INFO     | src.infrastructure.llm.deepseek_client | Initialized DeepSeek client: deepseek/deepseek-r1-distill-qwen-14b
+2026-01-28 21:09:45 | INFO     | src.infrastructure.llm.gemini_client | Initialized Gemini client: gemini-2.5-flash
+2026-01-28 21:09:45 | INFO     | src.infrastructure.llm.client_chain | Created LLM chain with 3 clients
+2026-01-28 21:09:45 | INFO     | __main__ | Processing utilities: [1, 2, 3]
+2026-01-28 21:09:45 | INFO     | __main__ | 
+============================================================
+2026-01-28 21:09:45 | INFO     | __main__ | Starting validation for Utility_1
+2026-01-28 21:09:45 | INFO     | __main__ | ============================================================
+2026-01-28 21:09:45 | INFO     | src.infrastructure.data.csv_loader | Loading data from /Volumes/DATA/nexus-assessment/data/Utility_1_data.csv
+2026-01-28 21:09:45 | INFO     | src.infrastructure.data.csv_loader | Loaded 2160 rows for Utility 1: 2022-05-01 01:00:00 to 2022-07-30 00:00:00
+2026-01-28 21:09:45 | INFO     | __main__ | Loaded 2160 rows
+2026-01-28 21:09:45 | INFO     | src.application.validation_service | Running validation on 3 windows for Utility_1 (with ensemble)
+2026-01-28 21:09:45 | INFO     | src.application.validation_service | Validating window 1/3
+2026-01-28 21:09:45 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_1 at 2022-05-08 01:00:00
+2026-01-28 21:09:45 | INFO     | src.application.forecasting_service | Calling LLM: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:09:45 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:09:47 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:11:22 | INFO     | src.infrastructure.llm.client_chain | Success with deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:11:22 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing 24 forecasts (raw mean: 10864 MW)
+2026-01-28 21:11:22 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing complete (final mean: 10950 MW)
+2026-01-28 21:11:22 | INFO     | src.application.forecasting_service | Forecast complete: 24 hours, mean=10,950 MW
+2026-01-28 21:11:22 | WARNING  | src.application.validation_service | Low R² detected: -1.340. Applying emergency correction.
+2026-01-28 21:11:22 | INFO     | src.application.validation_service | Emergency correction: R² -1.340 -> 0.594 (strategy=seasonal, blend=0.50)
+2026-01-28 21:11:22 | INFO     | src.application.validation_service |   MAE: 502.16 MW | MAPE: 5.29% | RMSE: 665.80 MW | R²: 0.5942
+2026-01-28 21:11:22 | INFO     | src.application.validation_service | Validating window 2/3
+2026-01-28 21:11:22 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_1 at 2022-05-09 01:00:00
+2026-01-28 21:11:22 | INFO     | src.application.forecasting_service | Calling LLM: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:11:22 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:11:25 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:13:52 | INFO     | src.infrastructure.llm.client_chain | Success with deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:13:52 | WARNING  | src.infrastructure.parsing.response_parser | Expected 24 forecasts, got 18 - will pad/truncate
+2026-01-28 21:13:52 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing 24 forecasts (raw mean: 10835 MW)
+2026-01-28 21:13:52 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing complete (final mean: 11053 MW)
+2026-01-28 21:13:52 | INFO     | src.application.forecasting_service | Forecast complete: 24 hours, mean=11,053 MW
+2026-01-28 21:13:52 | INFO     | src.application.validation_service |   MAE: 820.21 MW | MAPE: 7.64% | RMSE: 936.34 MW | R²: 0.2908
+2026-01-28 21:13:52 | INFO     | src.application.validation_service | Validating window 3/3
+2026-01-28 21:13:52 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_1 at 2022-05-10 01:00:00
+2026-01-28 21:13:52 | INFO     | src.application.forecasting_service | Calling LLM: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:13:52 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:13:55 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:16:23 | INFO     | src.infrastructure.llm.client_chain | Success with deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:16:23 | WARNING  | src.infrastructure.parsing.response_parser | Expected 24 forecasts, got 20 - will pad/truncate
+2026-01-28 21:16:23 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing 24 forecasts (raw mean: 10853 MW)
+2026-01-28 21:16:23 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing complete (final mean: 10903 MW)
+2026-01-28 21:16:23 | INFO     | src.application.forecasting_service | Forecast complete: 24 hours, mean=10,903 MW
+2026-01-28 21:16:23 | INFO     | src.application.validation_service |   MAE: 517.28 MW | MAPE: 4.86% | RMSE: 593.66 MW | R²: 0.6875
+2026-01-28 21:16:23 | INFO     | src.application.validation_service | Validation complete. Overall: MAE: 613.22 MW | MAPE: 5.93% | RMSE: 731.94 MW | R²: 0.5242
+2026-01-28 21:16:24 | INFO     | __main__ | 
+Utility_1 Results:
+  MAE:  613.22 MW
+  MAPE: 5.93%
+  RMSE: 731.94 MW
+  R²:   0.5242
+2026-01-28 21:16:24 | INFO     | __main__ | 
+============================================================
+2026-01-28 21:16:24 | INFO     | __main__ | Starting validation for Utility_2
+2026-01-28 21:16:24 | INFO     | __main__ | ============================================================
+2026-01-28 21:16:24 | INFO     | src.infrastructure.data.csv_loader | Loading data from /Volumes/DATA/nexus-assessment/data/Utility_2_data.csv
+2026-01-28 21:16:24 | INFO     | src.infrastructure.data.csv_loader | Loaded 2160 rows for Utility 2: 2023-05-01 01:00:00 to 2023-07-30 00:00:00
+2026-01-28 21:16:24 | INFO     | __main__ | Loaded 2160 rows
+2026-01-28 21:16:24 | INFO     | src.application.validation_service | Running validation on 3 windows for Utility_2 (with ensemble)
+2026-01-28 21:16:24 | INFO     | src.application.validation_service | Validating window 1/3
+2026-01-28 21:16:24 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_2 at 2023-05-08 01:00:00
+2026-01-28 21:16:24 | INFO     | src.application.forecasting_service | Calling LLM: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:16:24 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:16:27 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:19:35 | WARNING  | src.infrastructure.llm.client_chain | deepseek/deepseek-r1-distill-qwen-32b attempt 1 failed: Empty response from model - no content returned
+2026-01-28 21:19:36 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 2/2)
+2026-01-28 21:19:37 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:21:03 | INFO     | src.infrastructure.llm.client_chain | Success with deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:21:03 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing 24 forecasts (raw mean: 10842 MW)
+2026-01-28 21:21:04 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing complete (final mean: 10623 MW)
+2026-01-28 21:21:04 | INFO     | src.application.forecasting_service | Forecast complete: 24 hours, mean=10,623 MW
+2026-01-28 21:21:04 | INFO     | src.application.validation_service |   MAE: 643.64 MW | MAPE: 6.15% | RMSE: 741.49 MW | R²: 0.6495
+2026-01-28 21:21:04 | INFO     | src.application.validation_service | Validating window 2/3
+2026-01-28 21:21:04 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_2 at 2023-05-09 01:00:00
+2026-01-28 21:21:04 | INFO     | src.application.forecasting_service | Calling LLM: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:21:04 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:21:07 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:22:49 | INFO     | src.infrastructure.llm.client_chain | Success with deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:22:50 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing 24 forecasts (raw mean: 10736 MW)
+2026-01-28 21:22:50 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing complete (final mean: 10766 MW)
+2026-01-28 21:22:50 | INFO     | src.application.forecasting_service | Forecast complete: 24 hours, mean=10,766 MW
+2026-01-28 21:22:50 | INFO     | src.application.validation_service |   MAE: 618.04 MW | MAPE: 6.24% | RMSE: 747.04 MW | R²: 0.5804
+2026-01-28 21:22:50 | INFO     | src.application.validation_service | Validating window 3/3
+2026-01-28 21:22:50 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_2 at 2023-05-10 01:00:00
+2026-01-28 21:22:50 | INFO     | src.application.forecasting_service | Calling LLM: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:22:50 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:22:53 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:24:42 | INFO     | src.infrastructure.llm.client_chain | Success with deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:24:42 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing 24 forecasts (raw mean: 11048 MW)
+2026-01-28 21:24:42 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing complete (final mean: 10699 MW)
+2026-01-28 21:24:42 | INFO     | src.application.forecasting_service | Forecast complete: 24 hours, mean=10,699 MW
+2026-01-28 21:24:42 | INFO     | src.application.validation_service |   MAE: 688.41 MW | MAPE: 7.21% | RMSE: 840.05 MW | R²: 0.5756
+2026-01-28 21:24:42 | INFO     | src.application.validation_service | Validation complete. Overall: MAE: 650.03 MW | MAPE: 6.53% | RMSE: 776.19 MW | R²: 0.6018
+2026-01-28 21:24:42 | INFO     | __main__ | 
+Utility_2 Results:
+  MAE:  650.03 MW
+  MAPE: 6.53%
+  RMSE: 776.19 MW
+  R²:   0.6018
+2026-01-28 21:24:42 | INFO     | __main__ | 
+============================================================
+2026-01-28 21:24:42 | INFO     | __main__ | Starting validation for Utility_3
+2026-01-28 21:24:42 | INFO     | __main__ | ============================================================
+2026-01-28 21:24:42 | INFO     | src.infrastructure.data.csv_loader | Loading data from /Volumes/DATA/nexus-assessment/data/Utility_3_data.csv
+2026-01-28 21:24:43 | INFO     | src.infrastructure.data.csv_loader | Loaded 2160 rows for Utility 3: 2024-05-01 01:00:00 to 2024-07-30 00:00:00
+2026-01-28 21:24:43 | INFO     | __main__ | Loaded 2160 rows
+2026-01-28 21:24:43 | INFO     | src.application.validation_service | Running validation on 3 windows for Utility_3 (with ensemble)
+2026-01-28 21:24:43 | INFO     | src.application.validation_service | Validating window 1/3
+2026-01-28 21:24:43 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_3 at 2024-05-08 01:00:00
+2026-01-28 21:24:43 | INFO     | src.application.forecasting_service | Calling LLM: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:24:43 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:24:46 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:27:14 | WARNING  | src.infrastructure.llm.client_chain | deepseek/deepseek-r1-distill-qwen-32b attempt 1 failed: Empty response from model - no content returned
+2026-01-28 21:27:15 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 2/2)
+2026-01-28 21:27:16 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:29:43 | WARNING  | src.infrastructure.llm.client_chain | deepseek/deepseek-r1-distill-qwen-32b attempt 2 failed: Empty response from model - no content returned
+2026-01-28 21:29:45 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-14b (attempt 1/2)
+2026-01-28 21:29:46 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-01-28 21:29:46 | WARNING  | src.infrastructure.llm.client_chain | deepseek/deepseek-r1-distill-qwen-14b attempt 1 failed: API call failed: Error code: 404 - {'error': {'message': 'No endpoints found for deepseek/deepseek-r
+2026-01-28 21:29:47 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-14b (attempt 2/2)
+2026-01-28 21:29:47 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-01-28 21:29:47 | WARNING  | src.infrastructure.llm.client_chain | deepseek/deepseek-r1-distill-qwen-14b attempt 2 failed: API call failed: Error code: 404 - {'error': {'message': 'No endpoints found for deepseek/deepseek-r
+2026-01-28 21:29:49 | INFO     | src.infrastructure.llm.client_chain | Trying gemini-2.5-flash (attempt 1/2)
+2026-01-28 21:29:52 | INFO     | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-01-28 21:30:09 | INFO     | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-01-28 21:30:09 | INFO     | src.infrastructure.llm.client_chain | Success with gemini-2.5-flash
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | WARNING  | src.infrastructure.parsing.response_parser | Primary parsing failed, trying lenient parser: Could not extract valid JSON from response
+2026-01-28 21:30:09 | ERROR    | src.application.validation_service | Window 0 failed: maximum recursion depth exceeded while calling a Python object
+2026-01-28 21:30:09 | INFO     | src.application.validation_service | Validating window 2/3
+2026-01-28 21:30:09 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_3 at 2024-05-09 01:00:00
+2026-01-28 21:30:09 | INFO     | src.application.forecasting_service | Calling LLM: gemini-2.5-flash
+2026-01-28 21:30:09 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:30:12 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:32:05 | INFO     | src.infrastructure.llm.client_chain | Success with deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:32:06 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing 24 forecasts (raw mean: 10883 MW)
+2026-01-28 21:32:06 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing complete (final mean: 10779 MW)
+2026-01-28 21:32:06 | INFO     | src.application.forecasting_service | Forecast complete: 24 hours, mean=10,779 MW
+2026-01-28 21:32:06 | INFO     | src.application.validation_service |   MAE: 424.94 MW | MAPE: 3.83% | RMSE: 532.30 MW | R²: 0.6907
+2026-01-28 21:32:06 | INFO     | src.application.validation_service | Validating window 3/3
+2026-01-28 21:32:06 | INFO     | src.application.forecasting_service | Preparing forecast context for Utility_3 at 2024-05-10 01:00:00
+2026-01-28 21:32:06 | INFO     | src.application.forecasting_service | Calling LLM: deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:32:06 | INFO     | src.infrastructure.llm.client_chain | Trying deepseek/deepseek-r1-distill-qwen-32b (attempt 1/2)
+2026-01-28 21:32:09 | INFO     | httpx | HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-28 21:34:12 | INFO     | src.infrastructure.llm.client_chain | Success with deepseek/deepseek-r1-distill-qwen-32b
+2026-01-28 21:34:13 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing 24 forecasts (raw mean: 10742 MW)
+2026-01-28 21:34:13 | INFO     | src.infrastructure.post_processing.pipeline | Post-processing complete (final mean: 10906 MW)
+2026-01-28 21:34:13 | INFO     | src.application.forecasting_service | Forecast complete: 24 hours, mean=10,906 MW
+2026-01-28 21:34:13 | INFO     | src.application.validation_service |   MAE: 582.62 MW | MAPE: 5.42% | RMSE: 671.88 MW | R²: 0.5676
+2026-01-28 21:34:13 | INFO     | src.application.validation_service | Validation complete. Overall: MAE: 503.78 MW | MAPE: 4.62% | RMSE: 602.09 MW | R²: 0.6291
+2026-01-28 21:34:13 | INFO     | __main__ | 
+Utility_3 Results:
+  MAE:  503.78 MW
+  MAPE: 4.62%
+  RMSE: 602.09 MW
+  R²:   0.6291
+2026-01-28 21:34:13 | INFO     | __main__ | 
+Results saved to /Volumes/DATA/nexus-assessment/outputs/results.json
+2026-01-28 21:34:13 | INFO     | __main__ | 
+============================================================
+2026-01-28 21:34:13 | INFO     | __main__ | GENERATING PLOTS AND REPORT
+2026-01-28 21:34:13 | INFO     | __main__ | ============================================================
+2026-01-28 21:34:13 | INFO     | src.infrastructure.plotting.plots | Generating plots...
+2026-01-28 21:34:15 | INFO     | src.infrastructure.plotting.plots |   Generated: metrics_summary.png
+2026-01-28 21:34:16 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_1_timeline.png
+2026-01-28 21:34:16 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_1_forecast_sample.png
+2026-01-28 21:34:17 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_1_error_analysis.png
+2026-01-28 21:34:17 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_2_timeline.png
+2026-01-28 21:34:18 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_2_forecast_sample.png
+2026-01-28 21:34:18 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_2_error_analysis.png
+2026-01-28 21:34:19 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_3_timeline.png
+2026-01-28 21:34:19 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_3_forecast_sample.png
+2026-01-28 21:34:19 | INFO     | src.infrastructure.plotting.plots |   Generated: utility_3_error_analysis.png
+2026-01-28 21:34:20 | INFO     | src.infrastructure.plotting.plots |   Generated: improvement_journey.png
+2026-01-28 21:34:20 | INFO     | src.infrastructure.plotting.plots | Generated 11 plots to /Volumes/DATA/nexus-assessment/outputs/plots
+2026-01-28 21:34:20 | INFO     | src.infrastructure.plotting.report | Generating report...
+2026-01-28 21:34:20 | INFO     | src.infrastructure.plotting.report | Report generated: /Volumes/DATA/nexus-assessment/outputs/report.md
+2026-01-28 21:34:20 | INFO     | __main__ | 
+Generated 11 plots
+2026-01-28 21:34:20 | INFO     | __main__ | Report saved to: /Volumes/DATA/nexus-assessment/outputs/report.md
