@@ -1,9 +1,14 @@
 # LLM-Based Utility Load Forecasting System
-# Multi-stage Dockerfile for ARM64 (Apple Silicon) and AMD64
+# Multi-stage Dockerfile optimized for ARM64 (Apple Silicon) and AMD64
+# 
+# CONSTRAINT: Container must build on arm64 (per challenge requirements)
+# This Dockerfile uses multi-arch base images that support both ARM64 and AMD64
+# When building on ARM64, Docker will automatically use ARM64 images
 
 # =============================================================================
 # Stage 1: Builder - Install dependencies
 # =============================================================================
+# python:3.11-slim is a multi-arch image that supports ARM64 natively
 FROM python:3.11-slim as builder
 
 WORKDIR /build
@@ -27,6 +32,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # =============================================================================
 # Stage 2: Runtime - Final image
 # =============================================================================
+# Runtime stage uses the same multi-arch base image for ARM64 compatibility
 FROM python:3.11-slim as runtime
 
 # Metadata

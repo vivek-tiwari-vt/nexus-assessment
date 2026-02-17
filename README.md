@@ -109,10 +109,14 @@ src/
 cd nexus-assessment
 
 # Build the image (supports ARM64/AMD64)
+# CONSTRAINT: Container must build on arm64 (per challenge requirements)
+# When building on ARM64 (e.g., Apple Silicon), Docker automatically uses ARM64 images
 docker build -t llm-forecaster .
 ```
 
 Build takes ~2-3 minutes. The image uses a multi-stage build for efficiency (~500MB final size).
+
+**ARM64 Compatibility**: The Dockerfile uses multi-arch base images (`python:3.11-slim`) that natively support ARM64. All Python dependencies (pandas, numpy, etc.) are ARM64-compatible. When building on an ARM64 machine, Docker will automatically build an ARM64 image.
 
 #### Step 2: Run the Container
 
@@ -370,6 +374,10 @@ outputs/
    - Very fast responses
    - FREE tier available
    - Used when OpenRouter is unavailable
+
+### How I Arrived at This Solution
+
+For a detailed account of the iterative process, design decisions, and key learnings that led to this solution, see [Methodology.md](Methodology.md).
 
 ## Expected Performance
 

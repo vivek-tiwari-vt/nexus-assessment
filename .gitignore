@@ -67,3 +67,6 @@ Thumbs.db
 .mypy_cache/
 .dmypy.json
 dmypy.json
+nexus_forecast_solution.zip
+.env
+venv/
